@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cost of Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #0d0a1a;
+    --mid: #1a1428;
+    --surface: #221a35;
+    --card: #2a2040;
+    --border: rgba(180, 150, 220, 0.2);
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --purple-light: #b89fd4;
+    --purple-mid: #8b6bb1;
+    --text: #e8e0f0;
+    --text-muted: #9988bb;
+    --cream: #f0e8d8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ENTRANCE / HERO */
+  #entrance {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 40%, #2d1f4a 0%, #0d0a1a 70%);
+  }
+
+  #entrance::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(180,150,220,0.03) 60px, rgba(180,150,220,0.03) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(180,150,220,0.03) 60px, rgba(180,150,220,0.03) 61px);
+    pointer-events: none;
+  }
+
+  .museum-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  .museum-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .museum-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--purple-light);
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .opening-quote {
+    max-width: 600px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+    padding: 0 1rem;
+    border-left: 2px solid var(--gold);
+    text-align: left;
+  }
+
+  .opening-quote cite {
+    display: block;
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--gold);
+    margin-top: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .enter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: transparent;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .enter-btn:hover {
+    background: rgba(201, 168, 76, 0.1);
+    color: var(--gold-light);
+  }
+
+  /* GALLERY NAV */
+  #gallery {
+    display: none;
+  }
+
+  #gallery.active {
+    display: block;
+  }
+
+  .gallery-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(13, 10, 26, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .nav-rooms {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-rooms a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-rooms a:hover, .nav-rooms a.active {
+    color: var(--gold);
+  }
+
+  .back-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .back-btn:hover { color: var(--gold); }
+
+  /* ROOM OVERVIEW */
+  .rooms-overview {
+    padding: 8rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .rooms-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .rooms-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .rooms-header p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .room-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .room-card:hover {
+    background: #332550;
+    border-color: rgba(201, 168, 76, 0.4);
+    transform: translateY(-3px);
+  }
+
+  .room-card:hover::before { opacity: 1; }
+
+  .room-number {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .room-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .room-card .room-tagline {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .room-card .room-arrow {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    font-family: 'Cinzel', serif;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .room-card:hover .room-arrow { opacity: 1; }
+
+  /* INDIVIDUAL ROOM */
+  .room-view {
+    display: none;
+    padding: 7rem 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .room-view.active { display: block; }
+
+  .room-header {
+    margin-bottom: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .room-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .room-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .room-subtitle-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--purple-light);
+  }
+
+  /* EXHIBIT */
+  .exhibit {
+    margin-bottom: 3.5rem;
+  }
+
+  .exhibit-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .exhibit-source {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--purple-mid);
+    margin-bottom: 1rem;
+  }
+
+  .centerpiece-quote {
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2rem 2rem 2.5rem;
+    margin: 0 0 1.5rem;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.9;
+    color: var(--cream);
+    position: relative;
+  }
+
+  .centerpiece-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .analysis-placard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    min-height: 80px;
+    position: relative;
+  }
+
+  .analysis-placard .placard-placeholder {
+    font-style: italic;
+    color: rgba(153, 136, 187, 0.4);
+    font-size: 0.9rem;
+  }
+
+  .analysis-placard .placard-icon {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1rem;
+    font-size: 0.7rem;
+    color: var(--gold);
+    opacity: 0.4;
+    letter-spacing: 0.1em;
+    font-family: 'Cinzel', serif;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ROOM NAV FOOTER */
+  .room-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .room-nav-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .room-nav-btn:hover {
+    color: var(--gold);
+    border-color: rgba(201, 168, 76, 0.4);
+  }
+
+  .room-nav-btn:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  @media (max-width: 600px) {
+    .nav-rooms { display: none; }
+    .rooms-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ENTRANCE -->
+<section id="entrance">
+  <p class="museum-label">A Literary Exhibition</p>
+  <h1 class="museum-title">The Cost<br>of Love</h1>
+  <p class="museum-subtitle">The God of Small Things &amp; Train to Pakistan</p>
+  <blockquote class="opening-quote">
+    "The laws that lay down who should be loved. And how. And how much."
+    <cite>— Arundhati Roy, The God of Small Things</cite>
+  </blockquote>
+  <button class="enter-btn" onclick="enterGallery()">Enter Exhibition</button>
+</section>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <nav class="gallery-nav">
+    <span class="nav-title">The Cost of Love</span>
+    <ul class="nav-rooms">
+      <li><a href="#" onclick="showOverview(); return false;" id="nav-overview" class="active">Gallery</a></li>
+      <li><a href="#" onclick="showRoom(0); return false;" id="nav-0">I. The Laws</a></li>
+      <li><a href="#" onclick="showRoom(1); return false;" id="nav-1">II. The Love</a></li>
+      <li><a href="#" onclick="showRoom(2); return false;" id="nav-2">III. The Destruction</a></li>
+      <li><a href="#" onclick="showRoom(3); return false;" id="nav-3">IV. The Grief</a></li>
+    </ul>
+    <button class="back-btn" onclick="showEntrance()">← Exit</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="rooms-overview">
+    <div class="rooms-header">
+      <h2>Select a Room</h2>
+      <p>Four rooms. Two novels. One argument.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card" onclick="showRoom(0)">
+        <p class="room-number">Room I</p>
+        <h3>The Laws</h3>
+        <p class="room-tagline">The forces that govern love</p>
+        <p class="room-arrow">Enter →</p>
+      </div>
+      <div class="room-card" onclick="showRoom(1)">
+        <p class="room-number">Room II</p>
+        <h3>The Love</h3>
+        <p class="room-tagline">What made it rebellious</p>
+        <p class="room-arrow">Enter →</p>
+      </div>
+      <div class="room-card" onclick="showRoom(2)">
+        <p class="room-number">Room III</p>
+        <h3>The Destruction</h3>
+        <p class="room-tagline">How love was lost</p>
+        <p class="room-arrow">Enter →</p>
+      </div>
+      <div class="room-card" onclick="showRoom(3)">
+        <p class="room-number">Room IV</p>
+        <h3>The Grief</h3>
+        <p class="room-tagline">What failure leaves behind</p>
+        <p class="room-arrow">Enter →</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOM I -->
+  <div id="room-0" class="room-view">
+    <div class="room-header">
+      <p class="room-tag">Room I</p>
+      <h2 class="room-title">The Laws</h2>
+      <p class="room-subtitle-text">The forces that govern love</p>
+    </div>
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit A — Centerpiece</p>
+      <p class="exhibit-source">The God of Small Things — Arundhati Roy</p>
+      <blockquote class="centerpiece-quote">
+        History's fiends returned to claim them. To re-wrap them in its old, scarred pelt and drag them back to where they really lived. Where the Love Laws lay down who should be loved. And how. And how much.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard I.A</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit B</p>
+      <p class="exhibit-source">Train to Pakistan — Khushwant Singh</p>
+      <blockquote class="centerpiece-quote">
+        "Something is happening in the village. My father will wake up and know I have gone out. He will kill me." Juggut Singh was not listening to her. If his absence from the village was discovered, he would be in trouble with the police. That did not bother him as much as the trouble the girl would be in. She might not come again.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard I.B</span>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <button class="room-nav-btn" disabled>← Previous</button>
+      <button class="room-nav-btn" onclick="showRoom(1)">Next Room →</button>
+    </div>
+  </div>
+
+  <!-- ROOM II -->
+  <div id="room-1" class="room-view">
+    <div class="room-header">
+      <p class="room-tag">Room II</p>
+      <h2 class="room-title">The Love</h2>
+      <p class="room-subtitle-text">What made it rebellious</p>
+    </div>
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit A — Centerpiece</p>
+      <p class="exhibit-source">Train to Pakistan — Khushwant Singh</p>
+      <blockquote class="centerpiece-quote">
+        Nooran played her last card. "I cannot leave. Jugga has promised to marry me."
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard II.A</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit B</p>
+      <p class="exhibit-source">The God of Small Things — Arundhati Roy</p>
+      <blockquote class="centerpiece-quote">
+        At least not until the Terror took hold of him. Not until he saw, night after night, a little boat being rowed across the river. Not until he saw it return at dawn. Not until he saw what his Untouchable son had touched. More than touched. Entered. Loved.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard II.B</span>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <button class="room-nav-btn" onclick="showRoom(0)">← Previous Room</button>
+      <button class="room-nav-btn" onclick="showRoom(2)">Next Room →</button>
+    </div>
+  </div>
+
+  <!-- ROOM III -->
+  <div id="room-2" class="room-view">
+    <div class="room-header">
+      <p class="room-tag">Room III</p>
+      <h2 class="room-title">The Destruction</h2>
+      <p class="room-subtitle-text">How love was lost</p>
+    </div>
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit A — Centerpiece</p>
+      <p class="exhibit-source">Train to Pakistan — Khushwant Singh</p>
+      <blockquote class="centerpiece-quote">
+        The man's body slid off the rope, but he clung to it with his hands and chin. He pulled himself up, caught the rope under his left armpit, and again started hacking with his right hand. There was a volley of shots. The man shivered and collapsed. The rope snapped in the centre as he fell. The train went over him, and went on to Pakistan.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard III.A</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit B</p>
+      <p class="exhibit-source">The God of Small Things — Arundhati Roy</p>
+      <blockquote class="centerpiece-quote">
+        Someone switched off the light and Velutha disappeared.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard III.B</span>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <button class="room-nav-btn" onclick="showRoom(1)">← Previous Room</button>
+      <button class="room-nav-btn" onclick="showRoom(3)">Next Room →</button>
+    </div>
+  </div>
+
+  <!-- ROOM IV -->
+  <div id="room-3" class="room-view">
+    <div class="room-header">
+      <p class="room-tag">Room IV</p>
+      <h2 class="room-title">The Grief</h2>
+      <p class="room-subtitle-text">What failure leaves behind</p>
+    </div>
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit A — Centerpiece</p>
+      <p class="exhibit-source">Train to Pakistan — Khushwant Singh</p>
+      <blockquote class="centerpiece-quote">
+        The whole train could be seen clearly against the wan moonlight. From the coal-tender to the tail end, there was a solid crust of human beings on the roof.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard IV.A</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="exhibit">
+      <p class="exhibit-label">Exhibit B</p>
+      <p class="exhibit-source">The God of Small Things — Arundhati Roy</p>
+      <blockquote class="centerpiece-quote">
+        Mammachi provided the passion. Baby Kochamma the Plan. Kochu Maria was their midget lieutenant. They locked Ammu up before they sent for Velutha. They knew that they had to get him to leave Ayemenem before Chacko returned.
+      </blockquote>
+      <div class="analysis-placard">
+        <p class="placard-placeholder">[ Your analysis goes here ]</p>
+        <span class="placard-icon">Placard IV.B</span>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <button class="room-nav-btn" onclick="showRoom(2)">← Previous Room</button>
+      <button class="room-nav-btn" onclick="showOverview()">Return to Gallery</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function enterGallery() {
+    document.getElementById('entrance').style.display = 'none';
+    const gallery = document.getElementById('gallery');
+    gallery.classList.add('active');
+    showOverview();
+  }
+
+  function showEntrance() {
+    document.getElementById('entrance').style.display = 'flex';
+    document.getElementById('gallery').classList.remove('active');
+  }
+
+  function showOverview() {
+    document.getElementById('overview').style.display = 'block';
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('room-' + i).classList.remove('active');
+    }
+    document.querySelectorAll('.nav-rooms a').forEach(a => a.classList.remove('active'));
+    document.getElementById('nav-overview').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showRoom(index) {
+    document.getElementById('overview').style.display = 'none';
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('room-' + i).classList.remove('active');
+    }
+    document.getElementById('room-' + index).classList.add('active');
+    document.querySelectorAll('.nav-rooms a').forEach(a => a.classList.remove('active'));
+    document.getElementById('nav-' + index).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
